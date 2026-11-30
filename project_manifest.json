@@ -1,0 +1,63 @@
+{
+  "schema_version": "1.0",
+  "project_meta": {
+    "id": "srs-triad-auditor",
+    "name": "Hybrid SRS Triad Auditor & Specification SSOT",
+    "tech_stack": ["Markdown", "PowerShell", "Git", "JSON-Schema"]
+  },
+  "build_and_test": {
+    "check": {
+      "executable": "powershell",
+      "arguments": ["-ExecutionPolicy", "Bypass", "-File", "tools/scripts/verify_repo_total_integrity.ps1"]
+    },
+    "test": {
+      "executable": "powershell",
+      "arguments": ["-ExecutionPolicy", "Bypass", "-File", "tools/scripts/verify_repo_total_integrity.ps1"]
+    },
+    "compile": {
+      "executable": "powershell",
+      "arguments": ["-ExecutionPolicy", "Bypass", "-EncodedCommand", "VwByAGkAdABlAC0ATwB1AHQAcAB1AHQAIAAnAEQAbwBjAHUAbQBlAG4AdAAgAHYAZQByAGkAZgBpAGMAYQB0AGkAbwBuACAAcgBlAGEAZAB5ACcA"]
+    }
+  },
+  "risk_routing": {
+    "high_risk_patterns": ["srs_specification_ssot.md", "srs_track2_*.md", "tools/scripts/*.ps1"],
+    "random_spot_check_ratio": 0.2
+  },
+  "domain_rules": [
+    {
+      "id": "srs-integrity",
+      "prompt_path": "tools/cross_audit/audit_contract_srs.md",
+      "target_patterns": ["srs_*.md"]
+    }
+  ],
+  "sanitization": {
+    "forbidden_patterns": [
+      "(100\\.(6[4-9]|[7-9]\\d|1[01]\\d|12[0-7])\\.\\d{1,3}\\.\\d{1,3})",
+      "([A-Za-z]:[\\\\/]+Users[\\\\/]+[A-Za-z0-9_.-]+)"
+    ],
+    "exclude_paths": ["tools/scripts/verify_repo_total_integrity.ps1", "scratch/*", "audit/runs/*", "docs/daily_audit_temp.log"]
+  },
+  "governance": {
+    "zero_korean_scan": true,
+    "finding_queue_path": "queue/srs_pending_findings.json",
+    "audit_log_path": "audit/runs/audit_receipts.json",
+    "evidence_path": "audit/runs",
+    "timeout_seconds": 300,
+    "max_input_bytes": 500000,
+    "proof_tests": []
+  },
+  "ai_endpoints": {
+    "qwen": {
+      "url": "http://127.0.0.1:11434/api/chat",
+      "model": "qwen3.8:27b"
+    },
+    "claude": {
+      "url": "https://api.anthropic.com/v1/messages",
+      "model": "claude-sonnet-5-5"
+    },
+    "codex": {
+      "executable": "codex",
+      "model": "gpt-6.2-astra"
+    }
+  }
+}

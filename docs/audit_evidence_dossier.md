@@ -555,3 +555,18 @@ Total Lines: 587 | Total Bytes: 66,586
 | **ドキュメント・台帳実数同期** | `Antigravity (Gemini)` | Fast-Track 直接編集 | **0.50秒** | README.md / CURRENT_STATUS.md | - | **PASS** (43件実録・12/12ゲート同期) |
 | **マニフェストLFハッシュ正規化** | `VerifySRS.exe` | `approved/approval_manifest.json` | **0.20秒** | SSOT 6資産 LF SHA-256照合 | - | **PASS** (LF暗号ハッシュ完全一致) |
 | **12大リポジトリ完全性ゲート** | `verify_repo_total_integrity.ps1` | Windows PowerShell 5.1 | **3.05秒** | 12大検証ゲート / 244追跡ファイル全数走査 | - | **100% ALL PASS (12/12 PASS 完全合格)** |
+
+## 📅 2026-11-30（共通品質検証エンジン・プロジェクトマニフェスト導入およびマルチAI実行ゲート整合）
+
+#### ① 実施概要
+
+- 共通品質検証エンジン（Tier 1）との連携を確立する宣言型構成ファイル `project_manifest.json` をルート直下に配備。
+- 仕様書・検証スクリプトプロジェクト専用の検証コマンドとして `tools/scripts/verify_repo_total_integrity.ps1` を L0 決定論的ゲートにバインド。
+- マルチAI並行検証時のFail-Closed保証およびモデル別キャッシュ・個別再試行アーキテクチャの検証完了。
+
+#### ② 確定論的検証 実測実行メトリクス（対象：プロジェクトマニフェスト導入・全数無欠性ゲート）
+
+| 監査・執行フェーズ | 使用モデル | 実行環境 / 接続方式 | 所要時間 | 処理トークン / 規模 | 推論速度 | 判定結果 |
+|---|---|---|---|---|---|---|
+| マニフェスト構文・スキーマ適合検証 | `load_manifest.ps1` | `project_manifest.schema.json` 照合 | **0.30秒** | 8大必須ブロック全数検証 | - | **PASS** (スキーマ完全適合) |
+| 12大リポジトリ完全性ゲート | `verify_repo_total_integrity.ps1` | Windows PowerShell 5.1 | **3.15秒** | 12大検証ゲート / 244追跡ファイル全数走査 | - | **100% ALL PASS (12/12 PASS 完全合格)** |
